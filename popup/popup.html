@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobLoggerOpus</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <img src="../assets/icon48.png" alt="JobLoggerOpus" width="24" height="24">
+        <span>JobLoggerOpus</span>
+      </div>
+      <button id="btn-signout" class="btn-ghost small hidden" title="Sign out">Sign out</button>
+    </header>
+
+    <!-- Auth section -->
+    <section id="section-auth" class="hidden">
+      <p class="muted">Sign in to log jobs to your Google Sheet.</p>
+      <button id="btn-signin" class="btn-primary">Sign in with Google</button>
+      <div id="auth-error" class="error hidden"></div>
+    </section>
+
+    <!-- Setup section (no sheet configured) -->
+    <section id="section-setup" class="hidden">
+      <h3>Configure your Sheet</h3>
+      <label>
+        Sheet ID
+        <input id="input-sheet-id" type="text" placeholder="Paste your Google Sheet ID">
+        <small>From the URL: docs.google.com/spreadsheets/d/<strong>SHEET_ID</strong>/edit</small>
+      </label>
+      <label>
+        Tab name
+        <input id="input-tab-name" type="text" placeholder="JobLog" value="JobLog">
+      </label>
+      <button id="btn-save-sheet" class="btn-primary">Save &amp; Verify</button>
+      <div id="setup-error" class="error hidden"></div>
+    </section>
+
+    <!-- Main section -->
+    <section id="section-main" class="hidden">
+
+      <!-- Current page action -->
+      <div id="page-action">
+        <div id="page-info">
+          <span id="page-platform" class="badge"></span>
+          <span id="page-status" class="muted small"></span>
+        </div>
+        <div class="action-buttons">
+          <button id="btn-log-page" class="btn-primary">Log This Page</button>
+          <button id="btn-copy-desc" class="btn-secondary">Copy Description</button>
+          <button id="btn-enable-auto" class="btn-secondary hidden">Enable Auto-detect</button>
+        </div>
+        <div id="action-error" class="error hidden"></div>
+        <div id="action-success" class="success hidden"></div>
+      </div>
+
+      <hr>
+
+      <!-- Settings -->
+      <details id="details-settings">
+        <summary>Settings</summary>
+        <div class="settings-group">
+          <label>
+            Sheet ID
+            <input id="settings-sheet-id" type="text">
+          </label>
+          <label>
+            Tab name
+            <input id="settings-tab-name" type="text">
+          </label>
+          <label>
+            Default status
+            <select id="settings-default-status">
+              <option value="Applied">Applied</option>
+              <option value="Interviewing">Interviewing</option>
+              <option value="Offered">Offered</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </label>
+          <label class="checkbox-label">
+            <input id="settings-qa-capture" type="checkbox">
+            Capture application Q&amp;A
+          </label>
+          <button id="btn-save-settings" class="btn-secondary">Save Settings</button>
+          <div id="settings-msg" class="hidden"></div>
+        </div>
+      </details>
+
+      <hr>
+
+      <!-- Recent logs -->
+      <details id="details-logs" open>
+        <summary>Recent logs <span id="log-count" class="badge"></span></summary>
+        <ul id="log-list" class="log-list"></ul>
+        <p id="log-empty" class="muted small hidden">No logs yet.</p>
+      </details>
+
+    </section>
+
+    <!-- Loading overlay -->
+    <div id="loading" class="hidden">
+      <div class="spinner"></div>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

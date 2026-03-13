@@ -1,0 +1,134 @@
+{
+  "manifest_version": 3,
+  "name": "JobLoggerOpus",
+  "version": "1.0.0",
+  "description": "Automatically log job applications to Google Sheets",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq9MqNQyhfs7s2IdxN92HKXm5taV+MqoaMC2UhofMmj+EmWuShOoO0E7tYZXFwOOHzrfgakEO5rlQESPRFbioRwoovaplwzdHzovpuLYtDKpZyjdUFl7W+t3L8n/uhv9HvsyTzT59Qp5uShK5mArlex+BP6SKv42dL+yzQpimZ7xkFAwWuD6ZzHbXhPjPdKa88R5FJehcTbRxHlb1xTofFTQnvbnIZRRfTo47MIbw3eknSE4qlmot2BTrzOwIlQt1Crt7J28/UfhNAh50GIpzuwNu3Er+6nq8Bp3+T8LMyoClLH1Y+Aq6V1WBthNBjMc4DRR6+94pYbBKmtluXPxNGQIDAQAB",
+  "permissions": [
+    "identity",
+    "storage",
+    "activeTab",
+    "scripting",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://www.indeed.com/*",
+    "https://www.glassdoor.com/*",
+    "https://wellfound.com/*",
+    "https://app.joinhandshake.com/*",
+    "https://sheets.googleapis.com/*"
+  ],
+
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+
+  "oauth2": {
+    "client_id": "269089981620-53coauufd8banconc2qprhiu2evfvcuj.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/spreadsheets"
+    ]
+  },
+
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/*",
+        "https://www.linkedin.com/in/*"
+      ],
+      "js": [
+        "content/scraper-base.js",
+        "content/scraper-linkedin.js",
+        "content/form-capture.js",
+        "content/detector.js",
+        "content/content-main.js"
+      ],
+      "css": ["styles/notification.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.indeed.com/viewjob*",
+        "https://www.indeed.com/jobs*",
+        "https://m.indeed.com/*"
+      ],
+      "js": [
+        "content/scraper-base.js",
+        "content/scraper-indeed.js",
+        "content/form-capture.js",
+        "content/detector.js",
+        "content/content-main.js"
+      ],
+      "css": ["styles/notification.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.glassdoor.com/job-listing/*",
+        "https://www.glassdoor.com/Jobs/*"
+      ],
+      "js": [
+        "content/scraper-base.js",
+        "content/scraper-glassdoor.js",
+        "content/form-capture.js",
+        "content/detector.js",
+        "content/content-main.js"
+      ],
+      "css": ["styles/notification.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://wellfound.com/jobs*",
+        "https://wellfound.com/company/*"
+      ],
+      "js": [
+        "content/scraper-base.js",
+        "content/scraper-wellfound.js",
+        "content/form-capture.js",
+        "content/detector.js",
+        "content/content-main.js"
+      ],
+      "css": ["styles/notification.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://app.joinhandshake.com/job-search/*",
+        "https://app.joinhandshake.com/jobs/*"
+      ],
+      "js": [
+        "content/scraper-base.js",
+        "content/scraper-handshake.js",
+        "content/scraper-generic.js",
+        "content/form-capture.js",
+        "content/detector.js",
+        "content/content-main.js"
+      ],
+      "css": ["styles/notification.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}
